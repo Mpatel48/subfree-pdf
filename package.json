@@ -1,0 +1,19 @@
+{
+  "name": "subfree-pdf",
+  "version": "1.0.0",
+  "description": "Free, private PDF tools that run in your browser. No subscription, no uploads.",
+  "scripts": {
+    "test": "node --test",
+    "vendor": "node scripts/vendor.mjs",
+    "start": "node scripts/serve.mjs",
+    "csp": "node scripts/csp.mjs"
+  },
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "fflate": "^0.8.4",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "private": true
+}

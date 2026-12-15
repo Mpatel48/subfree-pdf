@@ -1,0 +1,11 @@
+{
+  "name": "SubFree PDF",
+  "short_name": "SubFree PDF",
+  "description": "Free PDF tools that run on your device. No uploads, no subscription.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#0b3d2e",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- connect-src 'self' is the privacy promise: the page can't send your files anywhere. The script hash is the import map below (test/csp.test.js keeps it in step). -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8hpPIlD9tJvxqFXlCytLL6UjNYXc24sGpQtMvtYaw6A='; connect-src 'self'; img-src 'self' blob: data:; worker-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>SubFree PDF: free PDF tools that never upload your files</title>
+    <meta name="description" content="Merge, split, compress, sign and fill PDFs for free. Everything runs in your browser, so your files never leave your device. No account, no subscription." />
+    <meta name="theme-color" content="#0b3d2e" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="css/app.css" />
+    <script type="importmap">{"imports":{"pdf-lib":"./vendor/pdf-lib.esm.min.js","fflate":"./vendor/fflate.js"}}</script>
+    <script type="module" src="src/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#/" aria-label="SubFree PDF home">
+        <img src="icon.svg" alt="" width="32" height="32" />
+        <span>SubFree <b>PDF</b></span>
+      </a>
+      <span class="promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Your files never leave this device</span>
+    </header>
+    <main id="view" tabindex="-1"></main>
+    <footer class="foot">
+      <p>Free and open source (MIT). No account, no tracking, no uploads: the page is not allowed to send data anywhere.
+        <a href="https://github.com/Mpatel48/subfree-pdf">Source on GitHub</a></p>
+    </footer>
+    <noscript><p class="noscript">SubFree PDF needs JavaScript. It runs on your device and never uploads your files.</p></noscript>
+  </body>
+</html>
