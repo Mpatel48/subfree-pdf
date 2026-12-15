@@ -73,4 +73,6 @@ Their licenses are in `vendor/licenses/`. The UI design lives in Figma ("SubFree
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The software is provided as is, without warranty.
+
+SubFree PDF is an independent project, not affiliated with or endorsed by Adobe. Adobe and Acrobat are trademarks of Adobe Inc., named here only to compare prices.
