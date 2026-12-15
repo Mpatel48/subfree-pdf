@@ -1,7 +1,7 @@
 // Runs with `npm test` (node --test). Builds small PDFs in memory, runs each core operation, and reads the results back.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { PDFDocument, StandardFonts, degrees } from "pdf-lib";
+import { PDFDocument, PDFName, StandardFonts, degrees } from "pdf-lib";
 import { parseRanges, chunkPages, groupLabel } from "../src/core/ranges.js";
 import { mergePdfs, rebuildPages, splitPdf, pageCount, resaveCompact, loadPdf } from "../src/core/pages.js";
 import { imagesToPdf, layoutImage, pagePicturesToPdf } from "../src/core/images.js";
@@ -71,8 +71,11 @@ test("splitPdf makes one file per group; pageCount counts", async () => {
   assert.equal(await pageCount(src), 5);
 });
 
-test("resaveCompact keeps every page", async () => {
+test("resaveCompact keeps every page and the form fields", async () => {
   assert.deepEqual(await widths(await resaveCompact(await makePdf(3))), [100, 101, 102]);
+  const doc = await PDFDocument.create();
+  doc.getForm().createTextField("name").addToPage(doc.addPage([200, 200]), { x: 10, y: 10, width: 100, height: 20 });
+  assert.equal((await readFields(await resaveCompact(await doc.save()))).length, 1);
 });
 
 test("loadPdf gives a plain message for a file that isn't a PDF", async () => {
@@ -121,6 +124,17 @@ test("readFields and fillFields round-trip every field type", async () => {
 
   const flat = await fillFields(src, { name: "Ada" }, { flatten: true });
   assert.equal((await readFields(flat)).length, 0);
+});
+
+test("fillFields saves text the built-in font can't draw, for the viewer to draw", async () => {
+  const doc = await PDFDocument.create();
+  doc.getForm().createTextField("name").addToPage(doc.addPage([400, 400]), { x: 10, y: 350, width: 200, height: 20 });
+  const src = await doc.save();
+  const out = await fillFields(src, { name: "سلام" });
+  assert.equal((await readFields(out))[0].value, "سلام");
+  const back = await PDFDocument.load(out);
+  assert.equal(back.getForm().acroForm.dict.get(PDFName.of("NeedAppearances"))?.toString(), "true");
+  await assert.rejects(fillFields(src, { name: "سلام" }, { flatten: true }), /can't be locked/);
 });
 
 test("applyStamps draws text, pictures and boxes", async () => {

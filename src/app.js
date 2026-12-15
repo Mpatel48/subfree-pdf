@@ -22,9 +22,9 @@ function home() {
     h("div", { class: "grid" }, TOOLS.map((t) => h("a", { class: "tool-card", href: `#/${t.id}` },
       h("div", { class: "ic" }, icon(t.icon)), h("h2", { text: t.title }), h("p", { text: t.blurb })))),
     h("section", { class: "facts" },
-      h("div", {}, h("b", { text: "No uploads" }), "The page is blocked from sending data anywhere. Check it in your browser's network tab."),
+      h("div", {}, h("b", { text: "No uploads" }), "The page is blocked from sending your files anywhere. It only ever loads its own code."),
       h("div", {}, h("b", { text: "No account, no limits" }), "No sign-up, no watermark, no daily cap."),
-      h("div", {}, h("b", { text: "Works offline" }), "Once you have used it, it keeps working without internet."),
+      h("div", {}, h("b", { text: "Works offline" }), "After your first visit it keeps working without internet."),
       h("div", {}, h("b", { text: "Open source" }), "MIT licensed. Read every line on GitHub.")),
   ];
 }

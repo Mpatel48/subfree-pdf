@@ -165,6 +165,7 @@ export default {
       h("div", { class: "row" }, prev, pageLabel, next, button("Save PDF", { iconName: "download", primary: true, onClick: save })));
     const work = h("div", { class: "hidden" }, bar,
       h("p", { class: "hint", text: "Drag things to move them, use the round handle to resize, double-click text to edit it. Delete removes the selected item." }),
+      h("p", { class: "hint", text: "White-out only covers text: the words underneath are still in the file. Don't use it to hide passwords, ID numbers or other private details." }),
       h("div", { class: "stage-wrap" }, stage));
 
     const active = () => items.find((i) => i.id === activeId);

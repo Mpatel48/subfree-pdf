@@ -76,15 +76,12 @@ export async function pageCount(bytes) {
 }
 
 /**
- * Re-saves a PDF with compressed object streams and unused objects dropped. Lossless: text stays text.
+ * Re-saves a PDF with its internal objects packed into compressed streams. Lossless: text, form fields,
+ * bookmarks and attachments all stay.
  * @param {Uint8Array} bytes
  * @returns {Promise<Uint8Array>}
  */
 export async function resaveCompact(bytes) {
-  const src = await loadPdf(bytes);
-  const out = await PDFDocument.create();
-  await copyInto(out, src, src.getPageIndices());
-  const title = src.getTitle();
-  if (title) out.setTitle(title);
-  return out.save({ useObjectStreams: true });
+  const doc = await loadPdf(bytes);
+  return doc.save({ useObjectStreams: true });
 }

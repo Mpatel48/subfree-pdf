@@ -21,9 +21,9 @@ Most people pay for a PDF subscription to do a handful of things: join files, pu
 
 ## Your files stay on your device
 
-Everything happens in your browser with JavaScript. The page's [Content Security Policy](index.html) sets `connect-src 'self'`, so the browser itself blocks any attempt to send data to another server. You can check this in your browser's developer tools (Network tab): opening and saving a PDF makes no requests.
+Everything happens in your browser with JavaScript. The page's [Content Security Policy](index.html) sets `connect-src 'self'`, so the browser itself blocks any attempt to send data to another server. You can check this in your browser's developer tools (Network tab): the only requests are for the site's own files (the app and its PDF libraries). None of them carries your PDF, and there are no analytics or ads.
 
-Once you've used it, it keeps working without internet.
+After your first visit it keeps working without internet.
 
 ## What it doesn't do (yet)
 
@@ -32,9 +32,11 @@ Being honest about the limits:
 - **No OCR.** It can't turn a scanned page into selectable text.
 - **Strong compression turns pages into pictures.** Text in the result can't be selected or searched, and links and form fields are dropped. The lossless mode keeps everything but saves less.
 - **"White-out" covers, it doesn't redact.** The text under a white box is still in the file. Don't use it to hide private information.
+- **Merge, Split and Organize keep the pages, not the extras.** Fillable form fields, bookmarks and attachments are not carried into the new file. Fill a form *before* merging it.
 - **No editing of existing text.** You can add text on top, not change words already in the PDF.
 - **No password-protected PDFs.** Open the file in your PDF viewer, save an unlocked copy, then use that.
 - **No certificate-based digital signatures.** Signatures are pictures of your signature, like signing on paper.
+- **Answers in non-Latin alphabets (Urdu, Arabic, Hindi...) in Fill forms** are drawn by your PDF viewer, which most viewers do; they can't be locked (flattened). In Sign & edit, such text is added as a picture.
 - Very large files (hundreds of pages, big scans) can be slow, because your own device does the work.
 
 ## Run it yourself
