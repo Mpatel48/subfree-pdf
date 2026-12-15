@@ -154,7 +154,7 @@ export default {
     const colorSel = h("select", { "aria-label": "Colour", onChange: () => { color = colorSel.value; const it = active(); if (it?.kind === "text") { it.color = color; draw(); } } },
       COLORS.map(([v, label]) => h("option", { value: v, text: label })));
     const bar = h("div", { class: "panel row between editor-bar" },
-      h("div", { class: "row" },
+      h("div", { class: "row tools-row" },
         button("Signature", { iconName: "pen", onClick: addSignature }),
         button("Text", { iconName: "text", onClick: () => addText("Type here") }),
         button("Date", { iconName: "calendar", onClick: () => addText(new Date().toLocaleDateString()) }),
@@ -162,7 +162,7 @@ export default {
         button("White-out", { iconName: "box", onClick: () => addBox("white") }),
         button("Highlight", { iconName: "mark", onClick: () => addBox("mark") }),
         sizeSel, colorSel, picInput),
-      h("div", { class: "row" }, prev, pageLabel, next, button("Save PDF", { iconName: "download", primary: true, onClick: save })));
+      h("div", { class: "row nav-row" }, h("div", { class: "row" }, prev, pageLabel, next), button("Save PDF", { iconName: "download", primary: true, onClick: save })));
     const work = h("div", { class: "hidden" }, bar,
       h("p", { class: "hint", text: "Drag things to move them, use the round handle to resize, double-click text to edit it. Delete removes the selected item." }),
       h("p", { class: "hint", text: "White-out only covers text: the words underneath are still in the file. Don't use it to hide passwords, ID numbers or other private details." }),
@@ -203,6 +203,8 @@ export default {
 
     function startEditing(it) {
       const el = stage.querySelector(`[data-id="${it.id}"]`);
+      // Take the resize handle and remove button out while typing, or their text ("×") becomes part of the item's text.
+      el.querySelectorAll(".grip, .x").forEach((n) => n.remove());
       el.contentEditable = "plaintext-only";
       el.focus();
       const sel = getSelection();

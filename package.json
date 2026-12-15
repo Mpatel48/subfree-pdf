@@ -11,6 +11,9 @@
   "license": "MIT",
   "type": "module",
   "devDependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "fflate": "^0.8.4",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^4.10.38"

@@ -1,7 +1,7 @@
 // Offline support. On install it stores the whole app (PRECACHE), so every tool works offline after the first visit.
 // Requests go to the network first (so updates show up straight away) and fall back to the stored copy offline.
 // Only this site's own files are cached; there is nothing else to fetch. test/sw.test.js keeps PRECACHE complete.
-const CACHE = "subfree-pdf-v1";
+const CACHE = "subfree-pdf-v2";
 const PRECACHE = [
   "./",
   "index.html",
@@ -32,6 +32,10 @@ const PRECACHE = [
   "vendor/pdf-lib.esm.min.js",
   "vendor/pdfjs/pdf.min.mjs",
   "vendor/pdfjs/pdf.worker.min.mjs",
+  "vendor/fonts/geist.woff2",
+  "vendor/fonts/geist-mono.woff2",
+  "vendor/fonts/instrument-serif-400.woff2",
+  "vendor/fonts/instrument-serif-400-italic.woff2",
 ];
 
 self.addEventListener("install", (e) => {

@@ -67,7 +67,9 @@ If you change the inline import map in `index.html`, run `npm run csp` to update
 - [PDF.js](https://github.com/mozilla/pdf.js) (Apache 2.0) to draw pages
 - [fflate](https://github.com/101arrowz/fflate) (MIT) to pack several files into one .zip
 
-Their licenses are in `vendor/licenses/`.
+Fonts: [Instrument Serif](https://github.com/Instrument/instrument-serif) and [Geist](https://github.com/vercel/geist-font) (SIL Open Font License), served from `vendor/fonts/`.
+
+Their licenses are in `vendor/licenses/`. The UI design lives in Figma ("SubFree PDF — UI").
 
 ## License
 
